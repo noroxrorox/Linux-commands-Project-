@@ -1,4 +1,4 @@
-# Linux Commands: Starter Guide
+'''text''' # Linux Commands: Starter Guide
 
 A simple reference for the Linux commands shown in the screenshots. These commands help you see files and move between folders. This is lession one 10/1/2026 Starting linux commands 
 
@@ -50,7 +50,8 @@ cd -
 pwd
 ```
 
+
+
 In this sequence, I checked my starting location, looked at its contents, went to `/home`, inspected it, then returned to my previous folder. The commands in this guide only display information or change your current terminal location; they do not create or delete files.
 Try changing folders and running `pwd` after each `cd` to watch how your location changes.
 Start at `/`, then try `cd /home` and `cd -` to practice moving between locations.
-
