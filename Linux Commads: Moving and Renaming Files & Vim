@@ -1,1 +1,125 @@
+# Linux Commands: Moving and Renaming Files & Vim
 
+A simple guide to moving, renaming, and editing files in Linux.
+
+```bash
+# Lesson 2 — 10/8/2026
+# Moving, renaming, and editing files
+```
+
+## 1) Moving files
+
+```bash
+mv oldname newname
+mv /path/to/file /new/path/file
+mv file /home/kali/Documents/
+```
+
+- `mv` — Moves a file from one place to another.
+- `mv oldname newname` — Renames a file in the current folder.
+- `mv /path/to/file /new/path/file` — Moves a file to a new location.
+
+Example:
+
+```bash
+mv notes.txt homework.txt
+```
+
+This renames `notes.txt` to `homework.txt`.
+
+## 2) Renaming files
+
+```bash
+mv file1 file2
+mv myfile.txt newfile.txt
+```
+
+- `mv` can also be used to rename a file because it changes the file name in the destination.
+
+Example:
+
+```bash
+mv report.txt report-final.txt
+```
+
+Now the file is called `report-final.txt`.
+
+## 3) Making directories
+
+```bash
+mkdir foldername
+mkdir project
+mkdir /home/kali/project
+```
+
+- `mkdir` — Creates a new folder.
+
+Example:
+
+```bash
+mkdir notes
+```
+
+This creates a folder named `notes`.
+
+## 4) Using Vim to edit files
+
+```bash
+vim filename
+nano filename
+```
+
+- `vim` — A terminal text editor used in Linux.
+- `nano` — A simpler text editor for basic editing.
+
+Example:
+
+```bash
+vim example.txt
+```
+
+When you open a file in Vim, you can type text and save it.
+
+### Basic Vim commands
+
+```bash
+:i
+# Enter insert mode
+```
+
+```bash
+Esc
+# Leave insert mode
+```
+
+```bash
+:wq
+# Save and quit Vim
+```
+
+```bash
+:q!
+# Quit without saving changes
+```
+
+## Practice
+
+```bash
+mkdir practice
+cd practice
+vim notes.txt
+```
+
+This creates a folder, goes into it, and opens a file named `notes.txt` so I can type into it.
+
+## Proof that I understand
+
+I know how to move files with `mv`, rename files by changing their name, and open text files in a terminal editor like Vim. I can create a folder with `mkdir`, move into it with `cd`, and use `vim` to edit or create a file. These commands are useful because they help me manage files and text directly from the terminal.
+
+```bash
+mkdir testfolder
+cd testfolder
+vim practice.txt
+```
+
+This shows that I know how to create a folder, open it, and edit a file in Linux.
