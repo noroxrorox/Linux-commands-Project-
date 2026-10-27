@@ -1,0 +1,63 @@
+# Linux Commands: Command aliasess
+
+A simple reference for creating short command aliases in Linux. Aliases help you type less while still running the same commands.
+
+```bash
+# Lesson 2 — 10/1/2026
+# Creating command aliases
+```
+
+## 1) Viewing aliases
+
+```bash
+alias
+```
+
+- `alias` — Shows the aliases that are currently available in your terminal.
+
+## 2) Creating a simple alias
+
+```bash
+alias ll='ls -l'
+alias home='cd /home/kali'
+alias update='sudo apt update'
+```
+
+- `alias ll='ls -l'` — Creates a shortcut for `ls -l` so you can type `ll` instead.
+- `alias home='cd /home/kali'` — Makes it easier to jump to the `kali` home folder.
+- `alias update='sudo apt update'` — Saves a longer command under a shorter name.
+
+## 3) Using the alias
+
+```bash
+ll
+home
+update
+```
+
+These commands run the same actions as the full versions, but with shorter names.
+
+## 4) Saving aliases for later
+
+```bash
+echo "alias ll='ls -l'" >> ~/.bashrc
+source ~/.bashrc
+```
+
+- `echo "alias ll='ls -l'" >> ~/.bashrc` — Adds the alias to your Bash startup file.
+- `source ~/.bashrc` — Reloads the config so the alias works right away.
+
+## Practice sequence
+
+```bash
+alias
+alias ll='ls -l'
+ll
+echo "alias home='cd /home/kali'" >> ~/.bashrc
+source ~/.bashrc
+home
+```
+
+This sequence checks your current aliases, creates one, tests it, and saves a second alias for future sessions.
+
+A good alias is short, easy to remember, and useful. For example, `ll` is much easier to type than `ls -l`.
