@@ -10,6 +10,7 @@ A simple reference for checking file sizes, folder usage, and available storage 
 
 ```bash
 ls -lh
+free - checks file resources usage 
 ```
 
 - `ls` — Lists files and folders in the current location.
