@@ -88,3 +88,110 @@ cd -
 ```
 
 This keeps the commands simple and easy to follow in a terminal-style preview.
+
+## 4) Checking system resource usage
+
+This lesson shows how to check processor (CPU) activity, memory (RAM), disk space, and how long the system has been running. These commands inspect your Kali system; they do not change its settings.
+
+### Check memory (RAM)
+
+```bash
+free -h
+```
+
+- `free` — Reports memory and swap usage.
+- `-h` — Displays sizes in readable units such as MiB or GiB.
+- Focus on the `available` column to estimate how much memory programs can still use. Linux may use otherwise-free RAM for cache, so the `free` number alone does not tell the whole story.
+- `Swap` is disk space Linux can use as a slower extension of memory. Heavy swap use can make a system feel slow.
+
+### Check disk space
+
+```bash
+df -h
+```
+
+- `df` — Reports space usage for mounted filesystems.
+- `-h` — Makes the sizes easier to read.
+- Read the `Use%` column to see how full each filesystem is and the `Mounted on` column to see where it is available.
+- `df` reports the filesystem containing a path. For example, `df -h ~` checks the filesystem that contains your home directory.
+
+To see the total size of your own home directory:
+
+```bash
+du -sh ~
+```
+
+- `du` — Estimates space used by files and folders.
+- `-s` — Shows one total rather than every subfolder.
+- `-h` — Uses readable units.
+- `~` — Refers to your own home directory. This is different from `df`: `du` totals directory contents, while `df` reports free and used space on a filesystem.
+
+### Check CPU and running programs
+
+```bash
+top
+```
+
+`top` updates a live view of system activity. Look at the CPU summary and the process list, including `%CPU` and `%MEM`. Press `q` to quit. The exact layout and values vary over time.
+
+For a one-time list of processes using the most CPU:
+
+```bash
+ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head
+```
+
+- `ps` — Displays information about processes (running programs).
+- `-e` — Includes processes across the system.
+- `-o` — Selects the columns to display: process ID (`pid`), command (`comm`), CPU percentage, and memory percentage.
+- `--sort=-%cpu` — Sorts with the highest CPU use first.
+- `| head` — Shows only the first few lines.
+
+CPU percentages are snapshots and can change quickly. A high value is not automatically a problem; identify the program and check whether the load is expected.
+
+### Check system load and uptime
+
+```bash
+uptime
+```
+
+This shows the current time, how long the system has been running, the number of logged-in users, and the load averages for the last 1, 5, and 15 minutes. Load averages are not percentages; interpret them in relation to how many CPU cores the system has.
+
+### Guided practice
+
+Run these commands and record the results. Your numbers will differ from anyone else's because they depend on the machine and what is running.
+
+```bash
+free -h
+df -h ~
+du -sh ~
+uptime
+ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head
+top
+```
+
+In `top`, look at the CPU and memory summaries, note one process, then press `q` to exit. You can compare the live view with the one-time process list from `ps`.
+
+### Show your understanding
+
+Without copying definitions, answer these in your own words:
+
+1. Which command shows available RAM, and which column would you check first?
+2. How is `df -h ~` different from `du -sh ~`?
+3. What does `%CPU` describe in the process list? Why might it change between checks?
+4. What information does `uptime` give you, and are load averages percentages?
+5. Which command gives you a live view, and how do you exit it?
+
+**Check your answers:** `free -h` shows memory and its `available` column is a useful estimate; `df` reports filesystem capacity while `du` totals a directory's contents; `%CPU` is a changing measure of process CPU use; `uptime` reports duration and load averages, which are not percentages; `top` is live and `q` exits it.
+
+### Mini-challenge
+
+Before running the commands, predict which resource each one checks. Then run them and explain one difference you noticed between the results:
+
+```bash
+free -h
+df -h ~
+du -sh ~
+top
+```
+
+If a command is not found, note that the utility may not be installed in your particular Kali setup. Do not use `sudo` for this beginner exercise; these checks should work for your regular user account.
