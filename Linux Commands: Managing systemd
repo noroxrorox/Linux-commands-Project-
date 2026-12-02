@@ -1,0 +1,210 @@
+# Linux Commands: Managing systemd
+
+```bash
+# Lesson 2 — 10/1/2026
+# Managing services at a basic level
+```
+
+## What systemd is
+
+`systemd` is the service manager used by many Linux systems, including Kali Linux. It starts system processes and manages services, known as units. It also records service activity in the system journal.
+
+A service name usually ends in `.service`, for example:
+
+```bash
+ssh.service
+apache2.service
+cups.service
+```
+
+Before managing a service, first check its status. Do not use `sudo` unless a command changes system state or requires administrator permission.
+
+## 1) Checking service status
+
+```bash
+systemctl status ssh
+```
+
+- `systemctl` — Communicates with systemd.
+- `status` — Shows whether a service is running and recent log activity.
+- `ssh` — Refers to `ssh.service`; the `.service` ending is optional in many commands.
+
+Look for:
+
+- `Active: active (running)` — The service is running.
+- `Active: inactive (dead)` — The service is stopped.
+- `Loaded:` — Shows whether systemd found the service unit and whether it starts automatically.
+- `enabled` — The service is configured to start at boot.
+- `disabled` — The service is not configured to start at boot.
+
+Press `q` to leave the status view if a pager is open.
+
+To see all failed units:
+
+```bash
+systemctl --failed
+```
+
+The `--failed` option filters the unit list to units in a failed state.
+
+## 2) Starting and stopping a service
+
+```bash
+sudo systemctl start ssh
+sudo systemctl stop ssh
+sudo systemctl restart ssh
+sudo systemctl reload ssh
+```
+
+- `start` — Starts a stopped service.
+- `stop` — Stops a running service.
+- `restart` — Stops and starts the service again.
+- `reload` — Asks a service to reload its configuration when that service supports it.
+
+`restart` is useful after changing configuration files. `reload` is less disruptive, but not every service supports reload. When it is unclear, `restart` is safer for a beginner, but first confirm that restarting the service will not interrupt other users or applications.
+
+After changing a service, check it again:
+
+```bash
+systemctl status ssh
+```
+
+## 3) Enabling and disabling a service
+
+```bash
+sudo systemctl enable ssh
+sudo systemctl disable ssh
+sudo systemctl enable --now ssh
+sudo systemctl disable --now ssh
+```
+
+- `enable` — Configures the service to start automatically at boot.
+- `disable` — Prevents automatic startup at boot.
+- `--now` — Starts or stops the service immediately as well as changing boot behavior.
+
+The separate meaning of `enable` and `start` is important:
+
+- `enable` affects startup at boot.
+- `start` affects the service right now.
+
+A service can be running but disabled, or enabled but currently stopped.
+
+## 4) Listing services and finding units
+
+```bash
+systemctl list-units --type=service --all
+systemctl list-unit-files --type=service
+systemctl is-active ssh
+systemctl is-enabled ssh
+```
+
+- `list-units` — Lists service units that systemd has loaded or knows about.
+- `--type=service` — Limits the output to service units.
+- `--all` — Includes inactive units as well as active units.
+- `list-unit-files` — Lists installed unit files and their enablement state.
+- `is-active` — Prints a short active state such as `active` or `inactive`.
+- `is-enabled` — Prints whether the unit is enabled or disabled.
+
+Use a pipe and `grep` to narrow long results:
+
+```bash
+systemctl list-unit-files --type=service | grep ssh
+```
+
+## 5) Checking logs with the journal
+
+```bash
+journalctl -u ssh
+journalctl -u ssh -n 20
+journalctl -u ssh --since today
+sudo journalctl -p err -b
+```
+
+- `journalctl` — Reads the systemd journal.
+- `-u ssh` — Shows messages for one unit.
+- `-n 20` — Shows the latest 20 entries.
+- `--since today` — Limits entries to today.
+- `-p err` — Shows error-level and more severe messages.
+- `-b` — Limits entries to the current boot.
+
+Follow new messages as they arrive:
+
+```bash
+journalctl -u ssh -f
+```
+
+Press `Ctrl+C` to stop following the log.
+
+## 6) Reloading systemd after unit changes
+
+Some software or a local administrator may add or edit a service unit file.
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart ssh
+```
+
+`daemon-reload` tells systemd to reread unit files from disk. It does not restart every service. Restart or reload individual affected services when appropriate.
+
+## Systemd basics practice
+
+Run these commands if you have permission and understand the service you are checking:
+
+```bash
+systemctl status ssh
+systemctl is-active ssh
+systemctl is-enabled ssh
+systemctl --failed
+journalctl -u ssh -n 20
+```
+
+This practice checks the state of a service, whether it will start automatically, whether other units failed, and recent service log messages.
+
+A safe stopping and starting exercise can use a service that is not connected to the task you are doing. On a learning machine, the following sequence demonstrates the command flow:
+
+```bash
+sudo systemctl stop ssh
+systemctl is-active ssh
+sudo systemctl start ssh
+systemctl is-active ssh
+```
+
+Only stop a service if you are certain it will not disconnect your session or interfere with a required application.
+
+## Show your understanding
+
+Without copying definitions, answer these in your own words:
+
+1. What does `systemctl status` show?
+2. What is the difference between `start` and `enable`?
+3. Why would you use `systemctl daemon-reload`?
+4. Which command gives recent messages for a single service?
+5. How can you limit a journal search to the current boot?
+6. Why might a unit be enabled but not currently running?
+
+**Check your answers:**
+
+- `systemctl status` shows the loaded state, active state, process information, and recent log context for a unit.
+- `start` changes the current run state, while `enable` sets automatic startup behavior for the next boot.
+- `daemon-reload` tells systemd to reread unit files after a unit file is added or edited.
+- `journalctl -u SERVICE` reads messages for that service, and `-n` selects the latest number of entries.
+- `-b` limits `journalctl` to the current boot.
+- An enabled service may be stopped manually, fail to start, or have not been started since boot.
+
+## Mini-challenge
+
+Before changing anything, predict whether a service will be active and enabled:
+
+```bash
+systemctl is-active ssh
+systemctl is-enabled ssh
+```
+
+Then check the result:
+
+```bash
+systemctl status ssh
+systemctl --failed
+```
+
+Explain one difference between the short status answer and the detailed status output. If SSH is not used in your setup, substitute another service that you are authorized to inspect, but do not stop or disable a service on a shared system.
