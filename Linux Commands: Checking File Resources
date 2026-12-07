@@ -118,27 +118,3 @@ stat ~/Downloads/example.pdf
 
 For the last command, replace `example.pdf` with a file that exists. Compare the individual file sizes from `ls -lh` with the total from `du -sh`.
 
-## Show your understanding
-
-Answer these in your own words:
-
-1. Which option makes file sizes easier to read in `ls -lh`?
-2. How can you include hidden files in a listing?
-3. What is the difference between `du -sh` and `df -h`?
-4. Which command shows detailed information, including a file's size in bytes?
-5. Do these commands change or delete files?
-
-**Check your answers:** `-h` uses readable units, `-a` includes hidden entries, `du` estimates the space used by a path while `df` reports filesystem capacity, and `stat` shows detailed file metadata. These commands inspect information; they do not delete files or change their contents.
-
-## Mini-challenge
-
-Before running each command, predict what it will show. Then run the commands and explain one difference you noticed:
-
-```bash
-ls -lh ~
-du -sh ~
-du -h --max-depth=1 ~
-df -h ~
-```
-
-Use folders and files you own for this beginner exercise. No `sudo` is needed. If a path does not exist, choose one that does; do not remove files to try to free space as part of this exercise.
