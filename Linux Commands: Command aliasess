@@ -47,17 +47,4 @@ source ~/.bashrc
 - `echo "alias ll='ls -l'" >> ~/.bashrc` — Adds the alias to your Bash startup file.
 - `source ~/.bashrc` — Reloads the config so the alias works right away.
 
-## Practice sequence
 
-```bash
-alias
-alias ll='ls -l'
-ll
-echo "alias home='cd /home/kali'" >> ~/.bashrc
-source ~/.bashrc
-home
-```
-
-This sequence checks your current aliases, creates one, tests it, and saves a second alias for future sessions.
-
-A good alias is short, easy to remember, and useful. For example, `ll` is much easier to type than `ls -l`.
