@@ -170,27 +170,3 @@ top
 
 In `top`, look at the CPU and memory summaries, note one process, then press `q` to exit. You can compare the live view with the one-time process list from `ps`.
 
-### Show your understanding
-
-Without copying definitions, answer these in your own words:
-
-1. Which command shows available RAM, and which column would you check first?
-2. How is `df -h ~` different from `du -sh ~`?
-3. What does `%CPU` describe in the process list? Why might it change between checks?
-4. What information does `uptime` give you, and are load averages percentages?
-5. Which command gives you a live view, and how do you exit it?
-
-**Check your answers:** `free -h` shows memory and its `available` column is a useful estimate; `df` reports filesystem capacity while `du` totals a directory's contents; `%CPU` is a changing measure of process CPU use; `uptime` reports duration and load averages, which are not percentages; `top` is live and `q` exits it.
-
-### Mini-challenge
-
-Before running the commands, predict which resource each one checks. Then run them and explain one difference you noticed between the results:
-
-```bash
-free -h
-df -h ~
-du -sh ~
-top
-```
-
-If a command is not found, note that the utility may not be installed in your particular Kali setup. Do not use `sudo` for this beginner exercise; these checks should work for your regular user account.
