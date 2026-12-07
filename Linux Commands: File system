@@ -155,18 +155,7 @@ uptime
 
 This shows the current time, how long the system has been running, the number of logged-in users, and the load averages for the last 1, 5, and 15 minutes. Load averages are not percentages; interpret them in relation to how many CPU cores the system has.
 
-### Guided practice
 
-Run these commands and record the results. Your numbers will differ from anyone else's because they depend on the machine and what is running.
-
-```bash
-free -h
-df -h ~
-du -sh ~
-uptime
-ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head
-top
-```
 
 In `top`, look at the CPU and memory summaries, note one process, then press `q` to exit. You can compare the live view with the one-time process list from `ps`.
 
