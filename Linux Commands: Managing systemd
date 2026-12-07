@@ -171,33 +171,7 @@ systemctl is-active ssh
 
 Only stop a service if you are certain it will not disconnect your session or interfere with a required application.
 
-## Show your understanding
 
-Without copying definitions, answer these in your own words:
-
-1. What does `systemctl status` show?
-2. What is the difference between `start` and `enable`?
-3. Why would you use `systemctl daemon-reload`?
-4. Which command gives recent messages for a single service?
-5. How can you limit a journal search to the current boot?
-6. Why might a unit be enabled but not currently running?
-
-**Check your answers:**
-
-- `systemctl status` shows the loaded state, active state, process information, and recent log context for a unit.
-- `start` changes the current run state, while `enable` sets automatic startup behavior for the next boot.
-- `daemon-reload` tells systemd to reread unit files after a unit file is added or edited.
-- `journalctl -u SERVICE` reads messages for that service, and `-n` selects the latest number of entries.
-- `-b` limits `journalctl` to the current boot.
-- An enabled service may be stopped manually, fail to start, or have not been started since boot.
-
-## Mini-challenge
-
-Before changing anything, predict whether a service will be active and enabled:
-
-```bash
-systemctl is-active ssh
-systemctl is-enabled ssh
 ```
 
 Then check the result:
@@ -205,6 +179,3 @@ Then check the result:
 ```bash
 systemctl status ssh
 systemctl --failed
-```
-
-Explain one difference between the short status answer and the detailed status output. If SSH is not used in your setup, substitute another service that you are authorized to inspect, but do not stop or disable a service on a shared system.
